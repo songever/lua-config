@@ -16,11 +16,16 @@ return {
                 package:install()
             end
             local nvim_lsp = require("mason-lspconfig").get_mappings().package_to_lspconfig[name]
+            config.on_attach = function (client)
+               client.server_capabilities.documentFormattingProvider = false
+               client.server_capabilities.documentRangeFormattingProvider = false
+            end
             vim.lsp.config(nvim_lsp, config)
             vim.lsp.enable(nvim_lsp)
         end
 
-        setup("lua-language-server", {
+        local config = {}
+        config["lua-language-server"] = {
             root_dir = function(bufnr, on_dir)
                 local file = vim.api.nvim_buf_get_name(bufnr)
                 local root = vim.fs.root(file, {
@@ -37,7 +42,14 @@ return {
                     }
                 }
             }
-		})
+		}
+        config["pyright"] = {
+        }
+        config["haskell-language-server"] = {}
+
+        for lsp, cfg in pairs(config) do
+            setup(lsp, cfg)
+        end
         vim.diagnostic.config({
             virtual_text = true,
             virtual_lines = false,
