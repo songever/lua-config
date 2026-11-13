@@ -3,7 +3,7 @@ return {
     event = "VeryLazy",
     dependencies = {
         "neovim/nvim-lspconfig",
-        "mason-org/mason-lspconfig"
+        "mason-org/mason-lspconfig.nvim"
     },
     opts = {},
     config = function (_, opts)
@@ -19,8 +19,9 @@ return {
             vim.lsp.config(nvim_lsp, config)
             vim.lsp.enable(nvim_lsp)
         end
-
-        setup("lua-language-server", {
+        
+        local configs = {}
+        configs["lua-language-server"] = {
             root_dir = function(bufnr, on_dir)
                 local file = vim.api.nvim_buf_get_name(bufnr)
                 local root = vim.fs.root(file, {
@@ -37,7 +38,11 @@ return {
                     }
                 }
             }
-		})
+		}
+
+        for lsp, config in pairs(configs) do
+            setup(lsp, config)
+        end
         vim.diagnostic.config({
             virtual_text = true,
             virtual_lines = false,
