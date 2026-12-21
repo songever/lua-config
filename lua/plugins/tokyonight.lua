@@ -1,6 +1,6 @@
 return {
 	"folke/tokyonight.nvim",
-    enabled = false,
+    enabled = true,
 	opts = {},
 	config = function(_, opts)
 		require("tokyonight").setup(opts)
