@@ -10,7 +10,7 @@ return {
 	},
 	keys = {
 		{ "<leader>lr", ":Lspsaga rename<CR>" },
-		{ "<leader>lc", ":Lspsaga code_action<CR>" },
+		{ "<leader>lc", ":<cmd>Lspsaga code_action<CR>", mode = {"n", "v"}, desc = "Code action" },
 		{ "<leader>ld", ":Lspsaga goto_definition<CR>" },
 		{ "<leader>lh", ":Lspsaga hover_doc<CR>" },
 		{ "<leader>lR", ":Lspsaga finder<CR>" },
