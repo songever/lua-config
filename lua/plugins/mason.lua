@@ -1,14 +1,14 @@
 return {
-	"mason-org/mason.nvim",
-	event = "VeryLazy",
-	dependencies = {
-		"neovim/nvim-lspconfig",
-		"mason-org/mason-lspconfig.nvim",
-	},
-	opts = {},
-	config = function(_, opts)
-		require("mason").setup(opts)
-		local registry = require("mason-registry")
+    "mason-org/mason.nvim",
+    event = "VeryLazy",
+    dependencies = {
+        "neovim/nvim-lspconfig",
+        "mason-org/mason-lspconfig.nvim"
+    },
+    opts = {},
+    config = function (_, opts)
+        require("mason").setup(opts)
+        local registry = require("mason-registry")
 
 		local function setup(name, config)
 			local success, package = pcall(registry.get_package, name)
