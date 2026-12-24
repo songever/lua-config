@@ -30,17 +30,17 @@ return {
 
 				-- ["@lsp.type.enum.rust"] = {
 				-- 	fg = "#e0af68",
-                -- },
-				--
+				-- },
+
 				["@keyword.import.rust"] = {
 					fg = "#bb9af7",
 				},
 
 				-- Built-in Rust types
-				["@type.builtin.rust"] = {
-					fg = "#2ac3de",
-					italic = true,
-				},
+				-- ["@type.builtin.rust"] = {
+				-- 	fg = "#2ac3de",
+				-- 	italic = true,
+				-- },
 
 				-- Functions and methods
 				-- ["@function.rust"] = {
