@@ -53,6 +53,7 @@ return {
 		for lsp, config in pairs(configs) do
 			setup(lsp, config)
 		end
+		config["clangd"] = {}
 		vim.diagnostic.config({
 			virtual_text = true,
 			virtual_lines = false,

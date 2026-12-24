@@ -7,29 +7,33 @@ return {
 		local function set_rust_highlights()
 			local groups = {
 				-- User-defined types
-				["@type.rust"] = {
-					fg = "#e0af68",
-				},
+				-- ["@type.rust"] = {
+				-- 	fg = "#e0af68",
+				-- },
 
-				["@type.definition.rust"] = {
-					fg = "#e0af68",
-					bold = true,
-				},
+				-- ["@type.definition.rust"] = {
+				-- 	fg = "#e0af68",
+				-- 	bold = true,
+				-- },
 
-				["@constructor.rust"] = {
-					fg = "#e0af68",
-				},
+				-- ["@constructor.rust"] = {
+				-- 	fg = "#e0af68",
+				-- },
 
-				["@lsp.type.type.rust"] = {
-					fg = "#e0af68",
-				},
+				-- ["@lsp.type.type.rust"] = {
+				-- 	fg = "#e0af68",
+				-- },
 
-				["@lsp.type.struct.rust"] = {
-					fg = "#e0af68",
-				},
+				-- ["@lsp.type.struct.rust"] = {
+				-- 	fg = "#e0af68",
+				-- },
 
-				["@lsp.type.enum.rust"] = {
-					fg = "#e0af68",
+				-- ["@lsp.type.enum.rust"] = {
+				-- 	fg = "#e0af68",
+                -- },
+				--
+				["@keyword.import.rust"] = {
+					fg = "#bb9af7",
 				},
 
 				-- Built-in Rust types
@@ -39,32 +43,32 @@ return {
 				},
 
 				-- Functions and methods
-				["@function.rust"] = {
-					fg = "#7aa2f7",
-				},
+				-- ["@function.rust"] = {
+				-- 	fg = "#7aa2f7",
+				-- },
 
 				["@function.method.rust"] = {
 					fg = "#bb9af7",
 				},
 
-				["@lsp.type.function.rust"] = {
-					fg = "#7aa2f7",
-				},
+				-- ["@lsp.type.function.rust"] = {
+				-- 	fg = "#7aa2f7",
+				-- },
 
 				["@lsp.type.method.rust"] = {
 					fg = "#bb9af7",
 				},
 
 				-- Derive and attribute macros
-				["@attribute.rust"] = {
-					fg = "#f7768e",
-					italic = true,
-				},
+				-- ["@attribute.rust"] = {
+				-- 	fg = "#f7768e",
+				-- 	italic = true,
+				-- },
 
-				["@lsp.type.macro.rust"] = {
-					fg = "#f7768e",
-					italic = true,
-				},
+				-- ["@lsp.type.macro.rust"] = {
+				-- 	fg = "#f7768e",
+				-- 	italic = true,
+				-- },
 			}
 
 			for group, value in pairs(groups) do
