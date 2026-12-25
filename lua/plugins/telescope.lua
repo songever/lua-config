@@ -41,5 +41,22 @@ return {
 			end,
 			desc = "Docuemnt symbols",
 		},
+        {
+            "<leader>fw",
+            function ()
+                require("telescope.builtin").lsp_dynamic_workspace_symbols()
+            end,
+            desc = "Workspace symbols",
+        },
+        {
+            "<leader>fr",
+            function ()
+                require("telescope.builtin").grep_string({
+                    cwd = vim.fs.root(0, ".git") or vim.fn.getcwd(),
+                    word_match = "-w",
+                })
+            end,
+            desc = "Workspace symbols",
+        },
 	},
 }
